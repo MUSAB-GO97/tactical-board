@@ -580,3 +580,10 @@ addEventListener('keydown', e => {
 
 new ResizeObserver(resize).observe($('#stage'));
 setColor(color); setTool('move'); buttons(); renderPanel(); resize();
+
+/* ---------- العمل بدون إنترنت ---------- */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => {
+    try { if (!localStorage.getItem('tb.offline')) { localStorage.setItem('tb.offline', '1'); toast('الموقع جاهز للعمل بدون إنترنت ✓'); } } catch {}
+  }).catch(() => {});
+}
