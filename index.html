@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f1712">
+<title>اللوحة التكتيكية ⚽</title>
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<header>
+  <div id="sizes" role="group" aria-label="حجم الساحة">
+    <button data-size="11" title="ساحة 11 لاعب">11</button>
+    <button data-size="7" title="ساحة 7 لاعبين">7</button>
+    <button data-size="5" title="ساحة 5 لاعبين">5</button>
+  </div>
+  <div id="forms"></div>
+  <div class="actions">
+    <button id="save" title="حفظ الخطة" aria-label="حفظ الخطة">💾</button>
+    <button id="export" title="تصدير صورة PNG" aria-label="تصدير صورة">🖼</button>
+    <button id="focus" title="تكبير الملعب" aria-label="تكبير الملعب">⛶</button>
+    <button id="menu" title="اللاعبين والخطط" aria-label="اللاعبين والخطط">☰</button>
+  </div>
+</header>
+
+<main>
+  <nav id="tools" aria-label="أدوات الرسم">
+    <button data-tool="move" class="active" title="تحريك"><b>✋</b><span>تحريك</span></button>
+    <button data-tool="pen" title="قلم"><b>✏️</b><span>قلم</span></button>
+    <button data-tool="laser" title="مؤشر للتأشير"><b>🔴</b><span>مؤشر</span></button>
+    <button data-tool="pass" title="تمريرة"><b>➝</b><span>تمريرة</span></button>
+    <button data-tool="run" title="تحرك"><b>⇢</b><span>تحرك</span></button>
+    <button data-tool="circle" title="دائرة"><b>◯</b><span>دائرة</span></button>
+    <button data-tool="zone" title="منطقة"><b>▧</b><span>منطقة</span></button>
+    <button data-tool="erase" title="ممحاة"><b>🧽</b><span>ممحاة</span></button>
+    <button id="colorBtn" title="اللون والسمك" aria-expanded="false"><i id="chip"></i><span>اللون</span></button>
+    <button id="undo" title="تراجع"><b>↶</b><span>تراجع</span></button>
+    <button id="redo" title="إعادة"><b>↷</b><span>إعادة</span></button>
+  </nav>
+
+  <div id="palette" hidden>
+    <div id="swatches"></div>
+    <div class="row">
+      <input type="color" id="color" value="#ffffff" title="لون مخصص">
+      <select id="width" title="سمك الخط">
+        <option value="0.35">رفيع</option>
+        <option value="0.6" selected>وسط</option>
+        <option value="1">عريض</option>
+      </select>
+    </div>
+  </div>
+
+  <section id="stage">
+    <canvas id="pitch" aria-label="ملعب كرة القدم"></canvas>
+    <button id="unfocus" hidden>✕ تصغير</button>
+  </section>
+
+  <aside id="panel">
+    <button id="close" class="close">✕ إغلاق</button>
+
+    <h2>الملعب</h2>
+    <div class="row">
+      <select id="view"><option value="full">ملعب كامل</option><option value="half">نصف ملعب</option></select>
+      <select id="orient"><option value="auto">اتجاه تلقائي</option><option value="h">أفقي</option><option value="v">عمودي</option></select>
+    </div>
+
+    <h2>الفرق</h2>
+    <div id="teams"></div>
+
+    <h2>الخطط المحفوظة</h2>
+    <div class="row">
+      <input id="planName" placeholder="اسم الخطة" maxlength="40">
+      <button id="save2">حفظ</button>
+    </div>
+    <ul id="plans"></ul>
+    <div class="row">
+      <button id="backup">⬇ تنزيل ملف الخطة</button>
+      <button id="restore">⬆ فتح ملف</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+
+    <h2>إعادة ضبط</h2>
+    <div class="row">
+      <button id="clearDraw">مسح الرسومات</button>
+      <button id="reset" class="danger">مسح الملعب كله</button>
+    </div>
+  </aside>
+</main>
+
+<dialog id="editor">
+  <form method="dialog">
+    <h2>تعديل اللاعب</h2>
+    <label>الاسم<input id="eName" maxlength="24"></label>
+    <label>الرقم<input id="eNum" maxlength="3" inputmode="numeric"></label>
+    <div class="row">
+      <button value="ok" class="primary">حفظ</button>
+      <button value="cancel">إلغاء</button>
+      <button value="delete" class="danger">حذف</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="app.js?v=4"></script>
+</body>
+</html>
